@@ -1,0 +1,1 @@
+Coloquei reels de referência em `referencias/`. Rode `python3 ferramentas/medir_estilo.py referencias/*.mp4 --saida .`. Depois assista às referências e preencha a seção "Anotado por você" de `.agents/rules/estilo.md` com o tipo de transição, como o texto entra e onde fica a legenda. Não copie fala, texto, imagem, música nem efeito sonoro. Me mostre a folha e espere o meu ok.

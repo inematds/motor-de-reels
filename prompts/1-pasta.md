@@ -1,0 +1,1 @@
+Leia a regra `.agents/rules/reels.md` e a skill `.agents/skills/montar-reel/SKILL.md` desta pasta. Confirme que existem `brutos/`, `referencias/` e `exportacao/`. Me diga em 5 linhas o que você pode e o que não pode fazer aqui. Não instale nada ainda.

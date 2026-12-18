@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Motor de reels — o seu reel no ritmo certo</title>
+<meta name="description" content="Você edita por horas e o reel ainda fica parado? Meça os reels que admira e confira o seu antes de publicar, pedindo tudo à IA.">
+<meta property="og:title" content="O seu reel no ritmo dos que você admira">
+<meta property="og:description" content="Sem linha do tempo: a IA monta e um conferidor mede o ritmo. Grátis no inema.club.">
+<meta property="og:image" content="https://inematds.github.io/motor-de-reels/guia/assets/banner.jpg">
+<link rel="alternate" hreflang="pt-BR" href="https://inematds.github.io/motor-de-reels/guia/">
+<link rel="alternate" hreflang="en" href="https://inematds.github.io/motor-de-reels/guia/en/">
+<link rel="alternate" hreflang="es" href="https://inematds.github.io/motor-de-reels/guia/es/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0c0c10; --bg2:#14141b; --card:#16161e; --line:#272730; --dash:#4b4b5a;
+    --txt:#e9e9ee; --mut:#9a9aa6;
+    --fill:#FACC15; --tinta:#1a1206; --amb-t:#FACC15; --amb:#FACC15;
+    --link:#FACC15; --foco:#FACC15; --dica:#16161e; --dica-b:#FACC15;
+    --sky:#38bdf8; --pro:#cbd5e1; --azul:#3B9EFF;
+    --bad:#F0918A; --badbg:#2a1214; --ok:#7CE0C6;
+    color-scheme:dark;
+  }
+  body.light{
+    --bg:#f6f7f9; --bg2:#eceef2; --card:#ffffff; --line:#e1e3ea; --dash:#b4b7c4;
+    --txt:#1a1a22; --mut:#5b5b68;
+    --amb-t:#1a1a22; --amb:#a16207; --link:#854d0e; --foco:#1a1a22;
+    --dica:#FEF9C3; --dica-b:#EAB308;
+    --sky:#0369a1; --pro:#b45309; --azul:#0b63c4;
+    --bad:#A83426; --badbg:#fdecea; --ok:#0E6B55;
+    color-scheme:light;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  @media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+  body{margin:0;background:var(--bg);color:var(--txt);font:400 17px/1.6 Inter,system-ui,-apple-system,"Segoe UI",sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  h1,h2,h3{font-family:Sora,system-ui,sans-serif;margin:0;line-height:1.12;letter-spacing:-.02em}
+  p{margin:0}
+  a{color:var(--link);text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:3px}
+  body.light a{text-decoration-color:#FACC15;text-decoration-thickness:3px}
+  :focus-visible{outline:2px solid var(--foco);outline-offset:3px;border-radius:4px}
+  svg{flex:none}
+  code,.mono{font-family:"JetBrains Mono",ui-monospace,Menlo,Consolas,monospace}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+  .col{max-width:760px}
+  .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+
+  /* barra do topo */
+  .topo{border-bottom:1px solid var(--line)}
+  .topo .wrap{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;min-height:48px}
+  .topo a{text-decoration:none;font:600 .875rem Sora,sans-serif}
+  .marca{display:inline-flex;align-items:center;gap:7px}
+  .marca .logo{color:var(--amb-t)}
+  .marca .inema{color:var(--sky)} .marca .pro{color:var(--pro)} .marca .sep{color:var(--mut);opacity:.6}
+  .menu{display:flex;gap:4px 18px;flex-wrap:wrap}
+  .menu a{color:var(--mut)} .menu a:hover{color:var(--txt)}
+  .lang{display:inline-flex;gap:2px}
+  .lang a{color:var(--mut);padding:.35em .55em;border-radius:6px}
+  .lang a.on{color:var(--txt);background:var(--bg2)}
+
+  /* TOPO */
+  .hero .wrap{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);grid-template-areas:"top f2" "bot f1";column-gap:44px;row-gap:26px;align-items:start;padding-top:40px;padding-bottom:56px}
+  .h-top{grid-area:top}.h-bot{grid-area:bot;align-self:start}
+  .marcao{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 14px;margin-bottom:16px}
+  .marcao .nm{font:800 clamp(2rem,4.4vw,2.9rem)/1 Sora,sans-serif;letter-spacing:-.01em;text-transform:uppercase;color:var(--azul)}
+  .marcao .esp{font:800 clamp(.95rem,1.7vw,1.15rem)/1.25 Sora,sans-serif;letter-spacing:.05em;text-transform:uppercase;color:var(--amb-t)}
+  body.light .marcao .esp{background:linear-gradient(transparent 55%,#FACC15 55%);padding:0 .2em}
+  .manchete{display:block;font-size:clamp(1.7rem,3.6vw,2.5rem);font-weight:800;line-height:1.08;letter-spacing:-.03em}
+  .manchete .l{display:block;text-wrap:balance}
+  .manchete em{font-style:normal;color:var(--amb-t)}
+  body.light .manchete em{background:linear-gradient(transparent 62%,#FACC15 62%)}
+  .lead{font-size:clamp(1.05rem,1.45vw,1.18rem);line-height:1.55;margin-top:18px;max-width:34em}
+  .cta{display:flex;flex-wrap:wrap;gap:12px}
+  .btn{display:inline-flex;align-items:center;justify-content:center;gap:.55em;min-height:50px;padding:.7em 1.3em;border-radius:10px;border:1px solid var(--fill);background:var(--fill);color:var(--tinta);font:800 1rem Sora,sans-serif;text-decoration:none;cursor:pointer}
+  body.light a.btn{text-decoration:none}
+  .btn svg{width:18px;height:18px}
+  .btn.ghost{background:transparent;color:var(--txt);border-color:var(--line);font-weight:600}
+  .btn:hover{filter:brightness(1.07)} .btn.ghost:hover{border-color:var(--mut);filter:none}
+  .fatos{list-style:none;margin:20px 0 0;padding:0;display:grid;gap:8px;font-size:.97rem}
+  .fatos li{display:flex;gap:10px;align-items:flex-start}
+  .fatos svg{width:18px;height:18px;margin-top:.22em}
+  .hero .f1,.hero .f2{margin:0;border-radius:16px;overflow:hidden;border:1px solid var(--line);box-shadow:0 20px 60px rgba(0,0,0,.35);align-self:start}
+  .hero .f2{grid-area:f2}.hero .f1{grid-area:f1}
+  .hero .f1 img,.hero .f2 img{display:block;width:100%;height:auto}
+  .hero .f1 img{aspect-ratio:16/9;object-fit:cover}
+
+  /* seções */
+  section{padding:68px 0;border-top:1px solid var(--line)}
+  h2{font-size:clamp(1.6rem,3.5vw,2.3rem);font-weight:800;text-wrap:balance}
+  .sub{color:var(--mut);margin-top:12px;max-width:40em}
+  .kicker{font:800 clamp(1.35rem,2.6vw,1.75rem)/1.1 Sora,sans-serif;letter-spacing:.04em;text-transform:uppercase;color:var(--amb-t);margin-bottom:14px;padding-bottom:12px;border-bottom:3px solid var(--fill);display:inline-block}
+  .frase{font-size:clamp(1.1rem,1.6vw,1.25rem);line-height:1.6}
+  .tres-j{margin:16px 0;padding-left:1.2em;display:grid;gap:8px;font-size:1.05rem}
+  .tres-j b{color:var(--amb-t)}
+  .mut{color:var(--mut);font-size:.97rem}
+  .analogia{margin-top:22px;background:var(--dica);border:1px solid var(--line);border-left:4px solid var(--dica-b);border-radius:10px;padding:14px 18px;max-width:52em}
+  .analogia b{font-family:Sora,sans-serif;font-weight:600}
+  .largo{margin:28px 0 0;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+  .largo img{display:block;width:100%;height:auto}
+  .largo.topo-sec{margin:0}
+  .risco{border:0;border-top:1px solid var(--line);margin:44px 0 40px}
+
+  /* o que é: as duas letras */
+  .gemeas{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:22px;max-width:640px}
+  .gemea{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;text-align:center}
+  .gemea.f{border-color:var(--bad);background:var(--badbg)}
+  .gemea .letra{font:700 4.2rem/1.1 "JetBrains Mono",monospace}
+  .gemea .cod{font:700 1rem "JetBrains Mono",monospace;margin-top:6px}
+  .gemea .rot{font:600 .78rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin-top:6px}
+  .gemea.f .rot{color:var(--bad)}
+  .exemplo{display:inline-block;font:700 .72rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;background:var(--fill);color:var(--tinta);border-radius:999px;padding:.25em .7em;margin-left:.4em;vertical-align:middle}
+
+  /* públicos */
+  .publicos{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:28px}
+  .pub{background:var(--card);border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
+  .quem-img{width:100%;height:auto;aspect-ratio:3/2;object-fit:cover;display:block}
+  .pub h3{font-size:1.15rem;font-weight:800;margin:16px 18px 8px}
+  .pub p{margin:0 18px;color:var(--mut);font-size:.97rem}
+  .pub .usa{margin:auto 18px 18px;padding-top:12px;color:var(--txt);font-size:.9rem}
+  .pub .usa b{color:var(--amb-t)}
+
+  /* passos */
+  .passos{margin-top:34px;display:grid;gap:16px;max-width:860px}
+  .passo{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px}
+  .passo header{display:flex;align-items:center;gap:14px;margin-bottom:18px}
+  .n{flex:none;width:46px;height:46px;border-radius:12px;background:var(--fill);color:var(--tinta);font:800 1.4rem/46px Sora,sans-serif;text-align:center}
+  .passo h3{font-size:clamp(1.2rem,2.2vw,1.45rem);font-weight:800}
+  .quem{display:grid;grid-template-columns:120px minmax(0,1fr);gap:14px;align-items:start;padding:11px 0;border-top:1px solid var(--line)}
+  .tag{display:inline-block;justify-self:start;margin-top:.15em;font:600 .75rem/1 Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;padding:.5em .65em;border-radius:6px;border:1px solid var(--dash);color:var(--txt);white-space:nowrap}
+  .tag.prog{background:var(--fill);border-color:var(--fill);color:var(--tinta)}
+  .tag.ia{background:var(--txt);border-color:var(--txt);color:var(--bg)}
+  .porque{border-top:1px solid var(--line);padding-top:12px;color:var(--mut);font-size:.97rem}
+  .porque span{font:600 .75rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--txt);margin-right:.6em}
+
+  /* as 3 respostas: faixa com animação à esquerda */
+  .jeitos-l{display:grid;gap:40px;margin-top:32px}
+  .jeito-l{display:grid;grid-template-columns:400px minmax(0,1fr);gap:32px;align-items:start;padding-bottom:40px;border-bottom:1px solid var(--line)}
+  .jl-txt{display:flex;flex-direction:column;gap:12px}
+  .jl-txt .num{font:600 .8rem Sora,sans-serif;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+  .jl-txt h3{font-size:1.5rem;font-weight:800}
+  .jl-txt .bom{font-weight:600}
+  .jl-txt .analogia{margin-top:4px}
+  .chips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+  .chips li{font:600 .78rem Inter,sans-serif;padding:.35em .6em;border-radius:6px;border:1px solid var(--dash)}
+  .scan{background:var(--bg2);border:1px solid var(--line);border-radius:16px;padding:12px 14px 16px}
+  .scan .ctl{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:12px;font:600 .78rem Sora,sans-serif;color:var(--mut)}
+  .scan .ctl button{background:transparent;border:1px solid var(--line);color:var(--txt);border-radius:8px;padding:.25em .7em;font:600 .78rem Sora,sans-serif;cursor:pointer}
+  .scan .lbl{font:600 .72rem Sora,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:var(--mut);margin:10px 0 6px}
+  .letras{display:flex;flex-wrap:wrap;gap:3px}
+  .lt{position:relative;display:flex;flex-direction:column;align-items:center;min-width:26px}
+  .lt .c{display:block;width:100%;text-align:center;font:700 1.35rem/1.6 "JetBrains Mono",monospace;border:1px solid var(--line);border-radius:6px;background:var(--card);transition:background .25s,border-color .25s,color .25s}
+  .lt .r{font:600 .62rem/1.2 Sora,sans-serif;color:var(--bad);margin-top:4px;min-height:1.6em;text-align:center;opacity:0;transition:opacity .25s;white-space:nowrap}
+  .lt.cur .c{border-color:var(--amb)}
+  .lt.ok .c{color:var(--txt)}
+  .lt.imp .c{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+  .lt.imp .r{opacity:1}
+  .lt.esp .c{border-color:var(--amb);border-style:dashed}
+  .lt.esp .r{opacity:1;color:var(--mut)}
+  .verdade{font:700 1.05rem "JetBrains Mono",monospace;min-height:1.6em;overflow-wrap:anywhere;opacity:0;transition:opacity .3s}
+  .veredito{margin-top:12px;border-radius:10px;padding:10px 12px;font:700 .95rem Sora,sans-serif;opacity:0;transition:opacity .3s;border:1px solid var(--line)}
+  .veredito.s{background:var(--badbg);border-color:var(--bad);color:var(--bad)}
+  .veredito.a{border-color:var(--amb);border-style:dashed}
+  .veredito.k{border-color:var(--ok);color:var(--ok)}
+  .scan.fim .verdade,.scan.fim .veredito{opacity:1}
+  .tabela-wrap{overflow-x:auto;margin-top:48px;border:1px solid var(--line);border-radius:14px}
+  .tabela{border-collapse:collapse;width:100%;min-width:620px;font-size:.95rem}
+  .tabela th,.tabela td{padding:12px 14px;border-top:1px solid var(--line);text-align:left;vertical-align:top}
+  .tabela thead th{border-top:none;font:800 .95rem Sora,sans-serif;background:var(--bg2)}
+  .tabela tbody th{font-weight:600;white-space:nowrap}
+
+  /* questões */
+  .questao{margin-top:36px;padding-top:28px;border-top:1px dashed var(--line)}
+  .questao:first-of-type{border-top:none;padding-top:0}
+  .q-tit{display:flex;align-items:center;gap:14px;font-size:clamp(1.3rem,2.6vw,1.7rem);font-weight:800}
+  .q-tit span{flex:none;width:42px;height:42px;border-radius:12px;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.2rem}
+  .duas{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:24px}
+  .bloco{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:24px;min-width:0}
+  .bloco h3{font-size:1.15rem;font-weight:800;margin-bottom:8px}
+  .bloco p + p{margin-top:12px}
+  .medido{border-left:3px solid var(--fill);padding-left:12px;font-weight:500}
+  .msgs{display:grid;gap:10px;margin-top:6px}
+  .msg{background:#1f2c33;color:#e9edef;border-radius:14px 14px 14px 4px;padding:12px 14px;font-size:.97rem;max-width:30em}
+  .msg u{color:#53bdeb;text-decoration:underline}
+  .lista{list-style:none;margin:0;padding:0}
+  .lista li{display:flex;gap:12px;align-items:flex-start;padding:12px 0;border-top:1px solid var(--line)}
+  .lista li:first-child{border-top:none}
+  .lista svg{width:18px;height:18px;margin-top:.28em;color:var(--mut)}
+  .lista.sim svg{color:var(--txt)}
+  .lista strong{font-weight:600;display:block}
+  .lista span{color:var(--mut);font-size:.97rem}
+
+  /* começar */
+  .tres{list-style:none;counter-reset:c;margin:28px 0 0;padding:0;display:grid;gap:12px}
+  .tres li{counter-increment:c;display:grid;grid-template-columns:34px minmax(0,1fr);gap:14px;align-items:start}
+  .tres li::before{content:counter(c);width:34px;height:34px;border-radius:10px;border:1px solid var(--dash);font:800 1rem/32px Sora,sans-serif;text-align:center}
+  .tres p{padding-top:.2em}
+  .pedido{margin-top:26px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--card)}
+  .pedido-barra{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;padding:12px 14px 12px 18px;border-bottom:1px solid var(--line)}
+  .pedido-barra p{font-size:.95rem;color:var(--mut)}
+  .pedido-barra .btn{min-height:44px;padding:.5em 1.05em}
+  .pedido pre{margin:0;padding:18px;font:400 .9rem/1.65 ui-monospace,"SF Mono",Menlo,Consolas,monospace;white-space:pre-wrap;overflow-wrap:anywhere;color:var(--txt)}
+  .cartoes3{display:grid;grid-template-columns:1fr;gap:12px;margin-top:22px}
+  .cartoes3 h3{font-size:1.05rem;margin-bottom:6px}
+
+  /* vídeos */
+  .video16{margin-top:26px;position:relative;aspect-ratio:16/9;border-radius:16px;overflow:hidden;border:1px solid var(--line);background:#000;max-width:860px}
+  .video16 iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+  .videos{display:grid;grid-template-columns:repeat(2,minmax(0,260px));gap:16px;margin-top:26px}
+  .short{margin:0}
+  .short a{position:relative;display:block;aspect-ratio:9/16;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--bg2)}
+  .short img{width:100%;height:100%;object-fit:cover;display:block}
+  .short .play{position:absolute;inset:0;margin:auto;width:64px;height:64px;border-radius:50%;background:var(--fill);color:var(--tinta);display:grid;place-items:center;font-size:1.4rem}
+  .short figcaption{margin-top:10px;font:600 .95rem Sora,sans-serif}
+
+  /* medido */
+  .numeros{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px;margin-top:26px}
+  .numero{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px;display:flex;flex-direction:column;gap:8px}
+  .numero b{font:800 2.1rem/1 Sora,sans-serif;color:var(--amb-t)}
+  .numero span{color:var(--mut);font-size:.93rem}
+
+  /* perguntas */
+  .faq{margin-top:26px;border-top:1px solid var(--line)}
+  .faq details{border-bottom:1px solid var(--line)}
+  .faq summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:17px 2px;font:600 1.05rem/1.35 Sora,sans-serif}
+  .faq summary::-webkit-details-marker{display:none}
+  .faq summary::after{content:"+";flex:none;font:400 1.5rem/1 Inter,sans-serif;color:var(--mut)}
+  .faq details[open] summary::after{content:"\2212"}
+  .faq details p{padding:0 2px 18px;color:var(--mut);max-width:42em}
+
+  .fecho{text-align:center}
+  .fecho h2{max-width:20em;margin:0 auto}
+  .fecho p{margin:16px auto 0;max-width:30em;font-size:1.1rem}
+  .fecho .cta{justify-content:center;margin-top:22px}
+  .tresv{display:flex;flex-wrap:wrap;justify-content:center;gap:8px 20px;margin-top:20px;font-size:.95rem}
+
+  footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--mut);font-size:.9rem}
+  footer .wrap{display:flex;flex-wrap:wrap;gap:10px 22px;align-items:center;justify-content:space-between}
+  footer nav{display:flex;flex-wrap:wrap;gap:6px 18px}
+  footer a{color:var(--mut)}
+  footer a.inema{color:var(--sky)}
+  .tema{background:transparent;border:1px solid var(--line);color:var(--mut);border-radius:10px;min-height:40px;padding:.4em .9em;font:600 .875rem Sora,sans-serif;cursor:pointer}
+
+  @media (max-width:900px){
+    .hero .wrap{grid-template-columns:1fr;grid-template-areas:"top" "bot" "f2" "f1";gap:28px;padding-top:34px;padding-bottom:48px}
+    .publicos{grid-template-columns:1fr}
+    .jeito-l{grid-template-columns:1fr}
+    .duas{grid-template-columns:1fr}
+    .numeros{grid-template-columns:1fr 1fr}
+    .menu{display:none}
+    section{padding:52px 0}
+  }
+  @media (max-width:480px){
+    .wrap{padding:0 16px}
+    .manchete{font-size:clamp(1.6rem,6.4vw,2.2rem)}
+    .cta .btn{flex:1 1 auto}
+    .passo,.bloco{padding:18px}
+    .quem{grid-template-columns:1fr;gap:7px}
+    .n{width:40px;height:40px;line-height:40px;font-size:1.2rem}
+    .videos{grid-template-columns:1fr 1fr;gap:12px}
+    .numeros{grid-template-columns:1fr}
+    .pedido-barra .btn{width:100%}
+    .gemea .letra{font-size:3.2rem}
+    .lt{min-width:22px}
+    .lt .c{font-size:1.1rem}
+  }
+  @media (max-width:640px){
+    .tabela-wrap{position:relative;background:linear-gradient(to left,rgba(250,204,21,.18),transparent 28px) right/28px 100% no-repeat}
+    .tabela-wrap::before{content:"\2194";position:sticky;left:0;display:block;text-align:right;padding:6px 10px 0;color:var(--amb-t);font:700 1rem Sora,sans-serif}
+  }
+
+  /* cenas (novo-guia.py): base comum; o desenho de cada cena vem do <style> do corpo */
+  .scan [data-at]{opacity:.16;transition:opacity .3s,transform .3s,background .3s,border-color .3s}
+  .scan [data-at].on{opacity:1}
+  .scan .ctl>span{min-width:0}.scan .ctl button{flex:none;min-height:32px}
+  .q-img{margin:0;border-radius:14px;overflow:hidden;border:1px solid var(--line)}
+  .q-img img{display:block;width:100%;height:100%;object-fit:cover}
+  .cta .btn{text-align:center}.tresv span{color:var(--mut)}.fonte{font-size:.93rem}
+
+.regua{display:grid;grid-template-columns:repeat(6,1fr);gap:4px;margin:24px 0}
+.regua i{font-style:normal;text-align:center;padding:34px 0;border-radius:8px;border:1px solid var(--line);background:color-mix(in srgb,var(--amb) 22%,transparent)}
+.vol{display:flex;align-items:flex-end;justify-content:center;gap:14px;height:150px;margin:16px 0}
+.vol i{width:34px;border-radius:8px 8px 0 0;background:var(--amb)}
+.cel{width:190px;margin:12px auto;min-height:190px;border:2px solid var(--line);border-radius:22px;display:flex;flex-direction:column;justify-content:flex-end;padding:14px;text-align:center}
+.cel p{margin:3px 0;font-weight:700}
+.leg{text-align:center;font-weight:700}
+</style>
+</head>
+<body>
+<div class="topo"><div class="wrap">
+  <span class="marca">
+    <a class="logo" href="#top">🎬 Motor de reels</a>
+    <span class="sep" aria-hidden="true">|</span>
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <span class="sep" aria-hidden="true">-</span>
+    <a class="pro" href="https://inema.pro" target="_blank" rel="noopener">PRO</a>
+  </span>
+  <nav class="menu" aria-label="Seções"><a href="#jeitos">3 medidas</a><a href="#importantes">Questões</a><a href="#comecar">Na prática</a><a href="#prova">Medido</a></nav>
+  <span class="lang" aria-label="Idioma"><a class="on" aria-current="true" href="./">PT</a><a href="en/">EN</a><a href="es/">ES</a></span>
+</div></div>
+
+<header class="hero" id="top"><div class="wrap">
+<div class="h-top">
+<h1>
+<span class="marcao"><span class="nm">Motor de reels</span> <span class="esp">no Google Antigravity</span></span><span class="vh">: </span>
+<span class="manchete"><span class="l">Seu reel parece parado?</span> <span class="l">Meça quem você admira.</span> <span class="l">A IA monta no ritmo.</span></span>
+</h1>
+<p class="lead">Editar na linha do tempo leva horas, e o vídeo ainda sai igual aos outros. Você separa dois ou três reels de que gosta, o kit mede o ritmo deles e pede para a IA montar o seu do mesmo jeito. Antes de publicar, um conferidor diz se ficou no ritmo.</p>
+</div>
+<figure class="f2"><img alt="Banner do kit Reel no ritmo certo" height="788" src="assets/banner.jpg" width="1400"/></figure>
+<div class="h-bot">
+<div class="cta">
+<a class="btn" href="#comecar">Copiar o pedido e começar</a>
+<a class="btn ghost" href="#jeitos">Ver o que ele mede</a>
+</div>
+<ul class="fatos">
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Kit grátis e aberto, sem editar na linha do tempo.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Precisa de um computador e do Antigravity, que tem plano grátis com cota por semana.</span></li>
+<li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span>Conferidor testado: reel com cenas de 2 s aprovado, com cenas de 6 s reprovado.</span></li>
+</ul>
+</div>
+<figure class="f1"><img alt="Imagem de capa do projeto" height="733" src="assets/hero.jpg" width="1100"/></figure>
+</div></header>
+
+<main>
+
+<section id="resumo"><div class="wrap"><div class="col">
+<p class="kicker">Em uma frase</p>
+<p class="frase"><strong>Você quer que o seu reel prenda como os que você admira, sem passar a tarde cortando.</strong> Este kit gratuito traz três coisas:</p>
+<ul class="tres-j">
+<li>a pasta pronta, com as regras que o agente do Antigravity segue;</li>
+<li>a folha de estilo: o ritmo e o volume dos seus reels de referência, em números;</li>
+<li>o conferidor, que aprova ou reprova o seu reel antes de você publicar.</li>
+</ul>
+<p class="mut">A montagem é feita pela IA no seu computador. Este kit não testou o aplicativo Antigravity: o que foi testado são as ferramentas de medir e conferir.</p>
+<h2 style="margin-top:44px">O que é o Antigravity</h2>
+<p class="sub">É o programa do Google em que você escreve o que quer e um agente, uma IA que mexe em arquivos e roda programas, faz o trabalho pedindo a sua aprovação.</p>
+<p class="analogia"><b>Como no dia a dia:</b> um ajudante de cozinha. Você mostra o prato que quer igual, ele anota o tempo de cada etapa e, antes de servir, confere com o relógio.</p>
+</div></div></section>
+
+<section id="quem"><div class="wrap">
+<p class="kicker">Para quem</p>
+<h2>É para você se…</h2>
+<div class="publicos">
+<article class="pub"><img alt="Dona de loja revisando um vídeo no celular" class="quem-img" height="507" loading="lazy" src="assets/quem-loja.jpg" width="760"/>
+<h3>Você divulga o seu próprio negócio</h3>
+<p>Grava o produto no celular, mas editar fica para depois e o vídeo não sai. Você quer pedir e aprovar.</p>
+<p class="usa">Usa: a pasta pronta e o pedido do reel</p></article>
+<article class="pub"><img alt="Professor com o celular no tripé" class="quem-img" height="507" loading="lazy" src="assets/quem-professor.jpg" width="760"/>
+<h3>Você ensina em vídeos curtos</h3>
+<p>A explicação é boa, mas a tela fica parada tempo demais. Você quer saber onde trocar a imagem.</p>
+<p class="usa">Usa: a folha de estilo e o conferidor</p></article>
+<article class="pub"><img alt="Criador editando um vídeo vertical no notebook" class="quem-img" height="507" loading="lazy" src="assets/quem-criador.jpg" width="760"/>
+<h3>Você publica toda semana</h3>
+<p>Cada reel sai de um jeito. Você quer uma régua fixa para todos terem a mesma cara.</p>
+<p class="usa">Usa: a folha de estilo como regra da pasta</p></article>
+</div>
+</div></section>
+
+<section id="passos"><div class="wrap">
+<figure class="largo topo-sec"><img alt="Os tópicos do kit em cartões" height="788" loading="lazy" src="assets/banner-grade.jpg" width="1400"/></figure>
+<hr class="risco"/>
+<p class="kicker">Como funciona</p>
+<h2>Do bruto ao reel conferido, em 5 passos</h2>
+<p class="sub">Você aprova; a IA e o programa fazem o trabalho.</p>
+<div class="passos">
+<article class="passo">
+<header><span class="n">1</span><h3>A pasta de trabalho</h3></header>
+<div class="quem"><span class="tag">A IA</span><p>Cria três pastas: a da sua gravação, a dos reels de referência e a do vídeo pronto, mais as regras que o agente lê.</p></div>
+<p class="porque"><span>Por quê</span> A IA sabe onde procurar e nunca mexe no seu original.</p>
+</article>
+<article class="passo">
+<header><span class="n">2</span><h3>As ferramentas</h3></header>
+<div class="quem"><span class="tag">A IA</span><p>Confere o que falta: HyperFrames (faz as animações), FFmpeg (corta e junta) e Whisper (escreve a legenda ouvindo o áudio).</p></div>
+<div class="quem"><span class="tag">Você</span><p>Aprova cada instalação.</p></div>
+<p class="porque"><span>Por quê</span> Nada entra no seu computador sem o seu sim.</p>
+</article>
+<article class="passo">
+<header><span class="n">3</span><h3>A folha de estilo</h3></header>
+<div class="quem"><span class="tag">Você</span><p>Põe na pasta dois ou três reels de que gosta.</p></div>
+<div class="quem"><span class="tag prog">O programa</span><p>Mede quanto duram, quando a imagem muda pela primeira vez, o tempo de cada cena e o volume.</p></div>
+<p class="porque"><span>Por quê</span> "Faça parecido" vira um número que dá para conferir.</p>
+</article>
+<article class="passo">
+<header><span class="n">4</span><h3>O pedido do reel</h3></header>
+<div class="quem"><span class="tag">Você</span><p>Diz o tema ou manda a sua gravação, para quem é e o que a pessoa leva.</p></div>
+<div class="quem"><span class="tag">A IA</span><p>Monta, legenda e mostra uma prévia. Só finaliza com o seu ok.</p></div>
+<p class="porque"><span>Por quê</span> Corrigir na prévia custa bem menos que refazer o vídeo.</p>
+</article>
+<article class="passo">
+<header><span class="n">5</span><h3>A conferência</h3></header>
+<div class="quem"><span class="tag prog">O programa</span><p>Compara o reel pronto com a folha e escreve APROVADO ou REPROVADO, item por item.</p></div>
+<div class="quem"><span class="tag">Você</span><p>Assiste inteiro e publica.</p></div>
+<p class="porque"><span>Por quê</span> A IA não dá o trabalho por pronto sem mostrar a conferência.</p>
+</article>
+</div>
+</div></section>
+
+<section id="jeitos"><div class="wrap">
+<p class="kicker">As 3 medidas</p>
+<h2>Ritmo, volume e legenda: o que o conferidor olha</h2>
+<p class="sub">Os números abaixo vêm do exemplo que acompanha o kit, feito com vídeos de teste.</p>
+<div class="jeitos-l">
+<article class="jeito-l">
+<div class="scan" data-cena="6"><div class="ctl"><span>Cortes ao longo de 12 segundos</span><button data-btn="" type="button">Pausar</button></div>
+<div class="regua"><i data-at="0">0 s</i><i data-at="1">2 s</i><i data-at="2">4 s</i><i data-at="3">6 s</i><i data-at="4">8 s</i><i data-at="5">10 s</i></div>
+<p class="leg" data-at="6">6 cenas de 2 s: aprovado</p></div>
+<div class="jl-txt">
+<p class="num">Medida 1</p>
+<h3>Ritmo</h3>
+<p class="bom">A imagem muda no tempo dos reels que você admira.</p>
+<p>O programa acha cada troca de imagem. Ele olha a primeira troca, o tempo médio e a cena mais longa, com uma folga de um quarto sobre a referência.</p>
+<p class="analogia">Se reprovar: peça um corte, um zoom ou uma imagem nova no trecho parado.</p>
+<ul class="chips"><li>primeira troca</li><li>cena média</li><li>cena mais longa</li></ul>
+</div>
+</article>
+<article class="jeito-l">
+<div class="scan" data-cena="5"><div class="ctl"><span>Volume do reel</span><button data-btn="" type="button">Pausar</button></div>
+<div class="vol"><i data-at="1" style="height:30%"></i><i data-at="2" style="height:48%"></i><i data-at="3" style="height:66%"></i><i data-at="4" style="height:84%"></i></div>
+<p class="leg" data-at="5">−13,9 medido, dentro da faixa</p></div>
+<div class="jl-txt">
+<p class="num">Medida 2</p>
+<h3>Volume</h3>
+<p class="bom">Nem baixo a ponto de sumir, nem estourado.</p>
+<p>O volume percebido é medido numa unidade de estúdio chamada LUFS. O kit pede perto de −14 e reprova o vídeo sem som.</p>
+<p class="analogia">Se reprovar: peça para a IA ajustar o volume final.</p>
+<ul class="chips"><li>faixa de −15,5 a −12,5</li><li>sem som reprova</li></ul>
+</div>
+</article>
+<article class="jeito-l">
+<div class="scan" data-cena="4"><div class="ctl"><span>Legenda na tela do celular</span><button data-btn="" type="button">Pausar</button></div>
+<div class="cel"><p data-at="1">Seu reel fica parado?</p><p data-at="2">Meça o ritmo antes</p><p data-at="3">de publicar.</p></div>
+<p class="leg" data-at="4">até 2 linhas, dá tempo de ler</p></div>
+<div class="jl-txt">
+<p class="num">Medida 3</p>
+<h3>Legenda</h3>
+<p class="bom">Quem assiste sem som entende.</p>
+<p>O programa confere o arquivo de legenda: no máximo 2 linhas de 32 letras e sem texto passando depressa demais.</p>
+<p class="analogia">Se reprovar: peça para dividir a legenda apontada.</p>
+<ul class="chips"><li>2 linhas</li><li>32 letras</li><li>velocidade de leitura</li></ul>
+</div>
+</article>
+</div>
+<div class="tabela-wrap">
+<table class="tabela">
+<thead><tr><th></th><th>Ritmo</th><th>Volume</th><th>Legenda</th></tr></thead>
+<tbody>
+<tr><th>De onde vem a régua</th><td>dos seus reels de referência</td><td>padrão do kit</td><td>padrão do kit</td></tr>
+<tr><th>O que reprova</th><td>cena parada demais</td><td>baixo, alto ou sem som</td><td>texto longo ou rápido</td></tr>
+<tr><th>O que não julga</th><td>se o corte é bonito</td><td>se a música tem licença</td><td>se o texto está certo</td></tr>
+</tbody>
+</table>
+</div>
+</div></section>
+
+<section id="importantes"><div class="wrap">
+<p class="kicker">Questões importantes</p>
+<h2>Duas perguntas antes de começar</h2>
+<div class="questao">
+<h3 class="q-tit"><span class="n">1</span>É tudo de graça?</h3>
+<p class="sub">O kit é grátis. O Antigravity tem plano grátis, mas com um limite de uso que renova por semana.</p>
+<div class="duas">
+<div class="bloco"><h3>Roda no seu computador</h3><p>Medir, conferir, cortar e animar. O HyperFrames é de código aberto.</p></div>
+<div class="bloco"><h3>Sai do seu computador</h3><p>O que você conversa com o agente vai para o Google. A narração artificial opcional, Edge TTS, envia o texto para a Microsoft. Gravar a própria voz evita a segunda.</p></div>
+</div>
+<p class="analogia"><b>Como no dia a dia:</b> academia com plano gratuito. Dá para treinar, mas há um número de aulas por semana.</p>
+</div>
+<div class="questao">
+<h3 class="q-tit"><span class="n">2</span>Posso copiar o estilo de outra pessoa?</h3>
+<p class="sub">O ritmo serve de estudo. O conteúdo dela não é seu.</p>
+<div class="duas">
+<div class="bloco"><h3>O kit guarda</h3><p>Só números: duração, tempo das cenas e volume. O tipo de transição quem anota é você ou a IA.</p></div>
+<div class="bloco"><h3>Não leve para o seu vídeo</h3><p>A fala, o texto na tela, as imagens, a música e os efeitos sonoros de quem fez a referência.</p></div>
+</div>
+<p class="analogia"><b>Como no dia a dia:</b> aprender o compasso de uma música é uma coisa; gravar a música dos outros como sua é outra.</p>
+</div>
+</div></section>
+
+<section id="precisa"><div class="wrap">
+<p class="kicker">Antes de instalar</p>
+<h2>O que você precisa ter, e o que o kit não promete</h2>
+<div class="duas">
+<div class="bloco">
+<h3>Você precisa de</h3>
+<ul class="lista sim">
+<li><div><strong>Um computador</strong><span>Com o Antigravity instalado. O vídeo é montado nele, não no celular.</span></div></li>
+<li><div><strong>Python 3 e FFmpeg</strong><span>Dois programas grátis que fazem a medição. Para montar, também HyperFrames e Whisper. A IA confere o que falta.</span></div></li>
+<li><div><strong>Dois ou três reels de referência</strong><span>Seus, ou que você possa baixar.</span></div></li>
+</ul>
+</div>
+<div class="bloco">
+<h3>O kit não promete</h3>
+<ul class="lista">
+<li><div><strong>Que o vídeo vai viralizar.</strong><span>Ele mede ritmo, volume e legenda, não o assunto.</span></div></li>
+<li><div><strong>Teste no aplicativo Antigravity.</strong><span>As regras seguem a documentação oficial; o aplicativo não foi testado por nós.</span></div></li>
+<li><div><strong>Achar toda transição.</strong><span>Mudanças muito suaves podem passar sem ser contadas.</span></div></li>
+</ul>
+</div>
+</div>
+</div></section>
+
+<section id="comecar"><div class="wrap"><div class="col">
+<p class="kicker">Na prática</p>
+<h2>Para começar, cole este pedido na sua IA</h2>
+<ol class="tres">
+<li><p>Abra o Antigravity numa pasta sua.</p></li>
+<li><p>Cole o pedido. A IA explica o kit, cria a pasta e mostra o que falta instalar.</p></li>
+<li><p>Ponha os reels de referência na pasta e peça o primeiro vídeo.</p></li>
+</ol>
+<div class="pedido">
+<div class="pedido-barra">
+<p>O texto é para a IA. Você não precisa entender, só copiar.</p>
+<button class="btn" id="copiar" type="button">
+<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg><span id="copiarTxt">Copiar o pedido</span></button>
+</div>
+<pre id="pedidoTxt">Leia o repositório https://github.com/inematds/motor-de-reels (o README e o CUIDADOS.md) e me explique em linguagem simples o que o kit faz e o que ele não faz. Não instale nem mude nada antes do meu sim. Com o meu sim: baixe o kit, crie a minha pasta de reels, me diga o que falta instalar e espere o meu ok para cada item. Depois eu ponho os reels de referência na pasta e você mede o estilo. Só diga que um reel está pronto depois de mostrar a saída APROVADO do conferidor.</pre>
+</div>
+<span aria-live="polite" class="vh" id="aviso" role="status"></span>
+<div class="cartoes3">
+<div class="bloco"><h3>Quer só entender, sem instalar?</h3><p class="mut">Leia as três medidas acima: elas servem para conferir qualquer reel no olho.</p></div>
+<div class="bloco"><h3>Onde baixar?</h3><p class="mut">Não há instalador: a IA baixa o kit do repositório <a href="https://github.com/inematds/motor-de-reels" target="_blank" rel="noopener">github.com/inematds/motor-de-reels</a>.</p></div>
+<div class="bloco"><h3>É técnico?</h3><p class="mut">Os comandos e os arquivos estão no <a href="https://github.com/inematds/motor-de-reels/blob/main/README.md" target="_blank" rel="noopener">README</a>. Para montar do zero, veja o <a href="https://github.com/inematds/motor-de-reels/blob/main/PLAYBOOK.md" target="_blank" rel="noopener">playbook</a>.</p></div>
+</div>
+</div></div></section>
+
+<section id="video" data-gv-secao hidden><div class="wrap">
+<p class="kicker">Vídeos</p>
+<h2>Veja o projeto em vídeo</h2>
+<!-- VIDEOS:INICIO (gerado por guia-videos; não editar à mão) -->
+<!-- VIDEOS:FIM -->
+</div></section>
+
+<section id="prova"><div class="wrap">
+<p class="kicker">Medido</p>
+<h2>Conferido nos testes, em 17/12/2026</h2>
+<div class="numeros">
+<div class="numero"><b>8 de 8</b><span>testes automáticos das ferramentas passando.</span></div>
+<div class="numero"><b>2 s</b><span>tempo de cena da referência de teste, com 5 cortes contados certo.</span></div>
+<div class="numero"><b>6 s</b><span>cena do reel lento de teste: reprovado em 3 itens de ritmo.</span></div>
+<div class="numero"><b>−13,9</b><span>volume medido no reel de teste, dentro da faixa pedida.</span></div>
+</div>
+<p class="sub" style="font-size:.93rem">Fontes: pasta de testes e exemplos do kit; documentação oficial do Antigravity (regras, skills e planos) e do HyperFrames.</p>
+</div></section>
+
+<section id="perguntas"><div class="wrap"><div class="col">
+<p class="kicker">Perguntas</p>
+<h2>Perguntas antes de começar</h2>
+<div class="faq">
+<details><summary>Preciso saber editar vídeo?</summary><p>Não. Você diz o que quer, olha a prévia e aprova ou pede a correção.</p></details>
+<details><summary>Preciso programar?</summary><p>Não. Você copia o pedido e responde às perguntas da IA.</p></details>
+<details><summary>Funciona com outra IA?</summary><p>As ferramentas de medir e conferir são programas comuns e rodam em qualquer agente que abra a pasta. As regras automáticas estão no formato do Antigravity.</p></details>
+<details><summary>Meu vídeo sai do computador?</summary><p>Medir e conferir acontecem no seu computador. O que o agente precisa ler para montar segue os termos do Antigravity.</p></details>
+<details><summary>E se eu não tiver reels de referência?</summary><p>Grave um seu de que você gostou e meça esse. A folha começa por ele.</p></details>
+</div>
+</div></div></section>
+
+<section class="fecho"><div class="wrap">
+<h2>Qual foi o último reel que você assistiu até o fim, e por quê?</h2>
+<p>O kit Motor de reels é grátis no inema.club, direto na internet.</p>
+<div class="cta"><a class="btn" href="#comecar">Copiar o pedido e começar</a></div>
+<p class="tresv"><a href="https://github.com/inematds/motor-de-reels/blob/main/PLAYBOOK.md">Construir do zero (playbook)</a> <span>·</span> <a href="https://github.com/inematds/motor-de-reels">O kit no GitHub</a></p>
+</div></section>
+
+</main>
+
+<footer><div class="wrap">
+  <nav aria-label="Rodapé">
+    <span>Motor de reels · kit do INEMA</span>
+    <a class="inema" href="https://inema.club" target="_blank" rel="noopener">INEMA.CLUB</a>
+    <a href="https://github.com/inematds/motor-de-reels" target="_blank" rel="noopener">GitHub</a>
+  </nav>
+  <button class="tema" id="tema" type="button">Tema claro</button>
+</div></footer>
+<script>
+var T={"temaClaro": "Tema claro", "temaEscuro": "Tema escuro", "copiado": "Copiado", "avisoCopiado": "Pedido copiado.", "selecione": "Selecione o texto e copie", "pausar": "Pausar", "repetir": "Repetir"};
+(function(){
+  var K='motor-de-reels-theme', b=document.body, t=document.getElementById('tema');
+  function rot(){ t.textContent = b.classList.contains('light') ? T.temaEscuro : T.temaClaro; }
+  try{ if(localStorage.getItem(K)==='light') b.classList.add('light'); }catch(e){}
+  rot();
+  t.addEventListener('click',function(){
+    var l=b.classList.toggle('light'); rot();
+    try{ localStorage.setItem(K, l?'light':'dark'); }catch(e){}
+  });
+
+  var bt=document.getElementById('copiar'), lb=document.getElementById('copiarTxt'),
+      tx=document.getElementById('pedidoTxt'), av=document.getElementById('aviso'), orig=lb.textContent, timer;
+  function ok(){ lb.textContent=T.copiado; av.textContent=T.avisoCopiado; clearTimeout(timer);
+    timer=setTimeout(function(){ lb.textContent=orig; av.textContent=''; },2500); }
+  function falhou(){ lb.textContent=T.selecione; var r=document.createRange(); r.selectNodeContents(tx);
+    var s=window.getSelection(); s.removeAllRanges(); s.addRange(r); }
+  function direto(){
+    var a=document.createElement('textarea'); a.value=tx.textContent; a.setAttribute('readonly','');
+    a.style.position='fixed'; a.style.opacity='0'; document.body.appendChild(a); a.select();
+    var feito=false; try{ feito=document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(a); return feito;
+  }
+  bt.addEventListener('click',function(){
+    if(direto()){ ok(); return; }
+    var resolvido=false;
+    function fim(f){ return function(){ if(!resolvido){ resolvido=true; f(); } }; }
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      try{ navigator.clipboard.writeText(tx.textContent).then(fim(ok), fim(falhou)); }catch(e){ fim(falhou)(); }
+      setTimeout(fim(falhou),1500);
+    }else{ falhou(); }
+  });
+})();
+
+/* Um loop rAF só, parado fora da tela; movimento reduzido = estado final parado. */
+(function(){
+  var reduz=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches, FIM=3500;
+  var cenas=[].slice.call(document.querySelectorAll('[data-cena]')).map(function(el){
+    var n=+el.getAttribute('data-cena'),passo=+(el.getAttribute('data-ms')||700),btn=el.querySelector('[data-btn]');
+    var s={el:el,passo:passo,total:n*passo+FIM,t:0,vis:false,play:!reduz,btn:btn,its:[].slice.call(el.querySelectorAll('[data-at]'))};
+    btn.onclick=function(){if(s.t>=s.total-1){s.t=0;s.play=true}else s.play=!s.play;btn.textContent=s.play?T.pausar:T.repetir;kick()};
+    if(reduz){s.t=s.total-1;btn.textContent=T.repetir}
+    desenha(s);return s});
+  function desenha(s){var k=Math.floor(s.t/s.passo);s.its.forEach(function(e){var a=+e.getAttribute('data-at');e.classList.toggle('on',k>=a);e.classList.toggle('cur',k===a)})}
+  var io='IntersectionObserver' in window?new IntersectionObserver(function(es){es.forEach(function(e){cenas.forEach(function(s){if(s.el===e.target)s.vis=e.isIntersecting})});kick()},{threshold:.2}):null;
+  cenas.forEach(function(s){if(io)io.observe(s.el);else s.vis=true});
+  var rodando=false,ult=0;
+  function kick(){if(!rodando&&cenas.some(function(s){return s.vis&&s.play})){rodando=true;ult=performance.now();requestAnimationFrame(loop)}}
+  function loop(now){var dt=Math.min(64,now-ult),algum=false;ult=now;cenas.forEach(function(s){if(!s.vis||!s.play)return;algum=true;s.t+=dt;if(s.t>=s.total){if(reduz){s.t=s.total-1;s.play=false;s.btn.textContent=T.repetir}else s.t=0}desenha(s)});if(algum)requestAnimationFrame(loop);else rodando=false}
+  kick();
+})();
+</script>
+</body>
+</html>

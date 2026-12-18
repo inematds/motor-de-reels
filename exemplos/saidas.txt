@@ -1,0 +1,27 @@
+exemplo gravado em /tmp/exemplo-reels
+referências: 1
+  duracao: 12.0
+  abertura: 2.0
+  cena_media: 2.0
+  cena_maxima: 2.0
+  lufs: -13.9
+  silencio: 0.0
+gravado: /tmp/exemplo-reels/estilo.json e /tmp/exemplo-reels/.agents/rules/estilo.md
+ok     formato 9:16: 1080x1920
+ok     duração: 12.0 s (alvo 12.0 s)
+ok     primeira troca: 2.0 s (teto 2.5 s)
+ok     cena média: 2.0 s (teto 2.5 s)
+ok     cena mais longa: 2.0 s (teto 2.5 s)
+ok     volume: -13.9 LUFS (faixa -15,5 a -12,5)
+ok     legenda: ok
+APROVADO
+[saida 0]
+ok     formato 9:16: 1080x1920
+ok     duração: 12.0 s (alvo 12.0 s)
+FALHOU primeira troca: 6.0 s (teto 2.5 s)
+FALHOU cena média: 6.0 s (teto 2.5 s)
+FALHOU cena mais longa: 6.0 s (teto 2.5 s)
+ok     volume: -13.9 LUFS (faixa -15,5 a -12,5)
+aviso: sem --legenda, a legenda não foi conferida
+REPROVADO
+[saida 1]

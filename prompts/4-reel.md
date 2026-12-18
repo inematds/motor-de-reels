@@ -1,0 +1,1 @@
+Use a skill montar-reel. Entrada: [ARQUIVO EM brutos/ OU TEMA EM UMA FRASE]. Para quem é: [QUEM ASSISTE]. O que a pessoa leva: [UMA FRASE]. Mostre a prévia antes de renderizar. No fim, cole a saída do checar_reel.py.

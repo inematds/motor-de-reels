@@ -49,6 +49,25 @@ class ComVideo(unittest.TestCase):
         self.assertEqual(medir_estilo.main([ref, "--saida", str(destino)]), 0)
         self.assertEqual(medir_estilo.main([ref, "--saida", str(destino)]), 2)
 
+    def test_folha_vazia_nao_aprova(self):
+        vazia = self.tmp / "vazia.json"
+        vazia.write_text("{}")
+        self.assertEqual(checar_reel.main([str(self.tmp / "reel-lento.mp4"), "--estilo", str(vazia)]), 2)
+
+    def test_video_em_pe_com_rotacao(self):
+        deitado, girado = self.tmp / "deitado.mp4", self.tmp / "girado.mp4"
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "lavfi", "-i", "color=s=1920x1080:d=1", str(deitado)], check=True)
+        subprocess.run(["ffmpeg", "-v", "error", "-y", "-display_rotation", "90", "-i", str(deitado), "-c", "copy",
+                        str(girado)], check=True)
+        m = medir(girado)
+        self.assertEqual((m["largura"], m["altura"]), (1080, 1920))
+
+    def test_pasta_de_referencias_aceita_mov(self):
+        pasta = self.tmp / "refs"
+        pasta.mkdir(exist_ok=True)
+        shutil.copy(self.tmp / "referencia.mp4", pasta / "a.MOV")
+        self.assertEqual(medir_estilo.main([str(pasta), "--saida", str(self.tmp / "p2")]), 0)
+
     def test_arquivo_que_nao_e_video(self):
         ruim = self.tmp / "ruim.mp4"
         ruim.write_text("isto não é vídeo")
@@ -57,6 +76,10 @@ class ComVideo(unittest.TestCase):
 
 
 class SemVideo(unittest.TestCase):
+    def test_bloco_sem_horario_reprova(self):
+        srt = "1\n00:00:00,000 --> 00:00:02,000\noi\n\n2\nlinha solta sem horário\n"
+        self.assertEqual(len(checar_reel.checar_legenda(checar_reel.ler_srt(srt), 10)), 1)
+
     def test_legenda_longa_e_rapida_reprova(self):
         srt = "1\n00:00:00,000 --> 00:00:00,500\nesta linha é comprida demais para caber na tela do celular\n"
         erros = checar_reel.checar_legenda(checar_reel.ler_srt(srt), 10)

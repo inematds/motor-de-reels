@@ -16,7 +16,11 @@ from comum import ErroDeMedida, medir
 TEMPO = re.compile(r"(\d+):(\d\d):(\d\d)[,.](\d{3})\s*-->\s*(\d+):(\d\d):(\d\d)[,.](\d{3})")
 
 
+OBRIGATORIOS = ("duracao", "abertura", "cena_media", "cena_maxima")
+
+
 def ler_srt(texto):
+    """Blocos (início, fim, linhas). Bloco sem horário vira (None, None, linhas) e reprova."""
     blocos = []
     for bloco in re.split(r"\n\s*\n", texto.replace("\r", "").strip()):
         linhas = bloco.split("\n")
@@ -28,6 +32,9 @@ def ler_srt(texto):
                 fim = h2 * 3600 + m2 * 60 + s2 + ms2 / 1000
                 blocos.append((ini, fim, [x.strip() for x in linhas[i + 1:] if x.strip()]))
                 break
+        else:
+            if bloco.strip():
+                blocos.append((None, None, linhas))
     return blocos
 
 
@@ -36,6 +43,9 @@ def checar_legenda(blocos, duracao, max_letras=32, max_por_segundo=20):
         return ["legenda sem nenhum bloco válido"]
     erros = []
     for n, (ini, fim, linhas) in enumerate(blocos, 1):
+        if ini is None:
+            erros.append(f"legenda {n}: bloco sem horário válido")
+            continue
         if fim <= ini:
             erros.append(f"legenda {n}: termina antes de começar")
             continue
@@ -82,6 +92,9 @@ def main(argv=None):
         estilo = json.loads(Path(a.estilo).read_text(encoding="utf-8"))
         m = medir(a.video, a.limiar)
         legenda = Path(a.legenda).read_text(encoding="utf-8-sig") if a.legenda else None
+        faltam = [c for c in OBRIGATORIOS if not (isinstance(estilo, dict) and estilo.get(c))]
+        if faltam:
+            raise ValueError(f"folha de estilo incompleta (falta {', '.join(faltam)}): rode o medir_estilo.py de novo")
     except (OSError, ValueError, ErroDeMedida) as e:
         print(f"ERRO: {e}")
         return 2
@@ -94,7 +107,7 @@ def main(argv=None):
     if legenda is None:
         print("aviso: sem --legenda, a legenda não foi conferida")
     passou = all(ok for _, ok, _ in resultado)
-    print("APROVADO" if passou else "REPROVADO")
+    print(("APROVADO" if legenda is not None else "APROVADO SEM CONFERIR A LEGENDA") if passou else "REPROVADO")
     return 0 if passou else 1
 
 

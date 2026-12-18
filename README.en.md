@@ -1,6 +1,6 @@
-# Reel Editing Kit for Antigravity
+# Reel no Ritmo for Antigravity
 
-[![Motor de reels](guia/assets/banner-en.jpg)](https://inematds.github.io/motor-de-reels/guia/en/)
+[![Reel no Ritmo](guia/assets/banner-en.jpg)](https://inematds.github.io/motor-de-reels/guia/en/)
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
@@ -31,7 +31,7 @@ and tell me what I still need to install. Ask for my approval before installing 
 2. 🤖 Open the folder in Antigravity and paste the contents of [`prompts/1-pasta.md`](prompts/1-pasta.md).
 3. 🤖 Check the tools with [`prompts/2-ferramentas.md`](prompts/2-ferramentas.md). Each installation requires your approval.
 4. 🧠 Put 2 or 3 reels in `referencias/`.
-5. ⚙️ Measure the style from inside the folder with `python3 ferramentas/medir_estilo.py referencias/*.mp4 --saida .`
+5. ⚙️ Measure the style from inside the folder with `python3 ferramentas/medir_estilo.py referencias --saida .`
 6. 🧠 Read and complete `.agents/rules/estilo.md` ([`prompts/3-estilo.md`](prompts/3-estilo.md)).
 7. 🤖 Edit the reel using [`prompts/4-reel.md`](prompts/4-reel.md) and approve the preview.
 8. ⚙️ Check the reel with `python3 ferramentas/checar_reel.py exportacao/reel.mp4 --estilo estilo.json --legenda exportacao/reel.srt`
@@ -45,7 +45,7 @@ To edit reels, you’ll need Antigravity, Node.js 22.19+, HyperFrames, and Whisp
 ```bash
 git clone https://github.com/inematds/motor-de-reels
 cd motor-de-reels
-python3 -m unittest discover -s tests -t .     # 8 tests
+python3 -m unittest discover -s tests -t .     # 12 tests
 python3 exemplos/gerar.py /tmp/exemplo-reels   # synthetic videos to try out the kit
 python3 ferramentas/medir_estilo.py /tmp/exemplo-reels/referencia.mp4 --saida /tmp/exemplo-reels
 python3 ferramentas/checar_reel.py /tmp/exemplo-reels/reel-bom.mp4 --estilo /tmp/exemplo-reels/estilo.json --legenda /tmp/exemplo-reels/reel-bom.srt

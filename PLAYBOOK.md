@@ -1,11 +1,11 @@
-# Playbook: construir o Motor de reels da pasta vazia
+# Playbook: construir o Reel no Ritmo da pasta vazia
 
 Legenda: 🧠 você · ⚙️ comando · 🤖 agente. Os arquivos deste repositório são a resposta pronta de cada etapa.
 
 ## Desenho
 
 ```
-referencias/*.mp4 ──► medir_estilo.py ──► estilo.json + .agents/rules/estilo.md
+referencias ──► medir_estilo.py ──► estilo.json + .agents/rules/estilo.md
                                                   │
 brutos/ ou tema ──► agente (skill montar-reel) ──► exportacao/reel.mp4 + reel.srt
                                                   │
@@ -49,7 +49,7 @@ com frontmatter `trigger: always_on`. Não sobrescreva folha existente sem `--fo
 de -15,5 a -12,5 LUFS, legenda com até 2 linhas de 32 letras e 20 letras por segundo. Sai 0 aprovado, 1 reprovado,
 2 sem medir."
 
-⚙️ `python3 -m unittest discover -s tests -t .` → 8 testes, OK.
+⚙️ `python3 -m unittest discover -s tests -t .` → 12 testes, OK.
 
 ## 6. Regra e skill do agente
 

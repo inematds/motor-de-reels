@@ -9,6 +9,22 @@ class ErroDeMedida(Exception):
     pass
 
 
+VIDEOS = {".mp4", ".mov", ".m4v", ".mkv", ".webm"}
+
+
+def listar_videos(entradas):
+    """Aceita arquivos ou pastas, para não depender de *.mp4 no terminal."""
+    lista = []
+    for e in map(Path, entradas):
+        if e.is_dir():
+            lista += sorted(x for x in e.iterdir() if x.suffix.lower() in VIDEOS)
+        else:
+            lista.append(e)
+    if not lista:
+        raise ErroDeMedida("não há vídeo (.mp4, .mov, .m4v, .mkv ou .webm) na pasta: ponha os reels lá")
+    return lista
+
+
 def _rodar(cmd):
     try:
         return subprocess.run(cmd, capture_output=True, text=True, errors="replace", timeout=600)
@@ -24,7 +40,8 @@ def medir(video, limiar_corte=10.0):
     if not Path(video).is_file():
         raise ErroDeMedida(f"arquivo não encontrado: {video}")
     p = _rodar(["ffprobe", "-v", "error", "-show_entries",
-                "format=duration:stream=codec_type,width,height", "-of", "json", video])
+                "format=duration:stream=codec_type,width,height:stream_side_data=rotation:stream_tags=rotate",
+                "-of", "json", video])
     if p.returncode != 0:
         raise ErroDeMedida(f"não consegui ler o vídeo: {video}")
     info = json.loads(p.stdout)
@@ -33,6 +50,12 @@ def medir(video, limiar_corte=10.0):
         raise ErroDeMedida(f"o arquivo não tem imagem: {video}")
     v = next(s for s in info["streams"] if s.get("codec_type") == "video")
     duracao = float(info["format"]["duration"])
+    # celular grava deitado e marca a rotação: vale o tamanho que aparece na tela
+    rotacao = v.get("tags", {}).get("rotate") or next(
+        (d["rotation"] for d in v.get("side_data_list", []) if "rotation" in d), 0)
+    largura, altura = int(v["width"]), int(v["height"])
+    if round(float(rotacao)) % 180:
+        largura, altura = altura, largura
 
     p = _rodar(["ffmpeg", "-hide_banner", "-nostats", "-i", video, "-an",
                 "-vf", f"scdet=threshold={limiar_corte}", "-f", "null", "-"])
@@ -61,8 +84,8 @@ def medir(video, limiar_corte=10.0):
     return {
         "arquivo": Path(video).name,
         "duracao": round(duracao, 2),
-        "largura": int(v["width"]),
-        "altura": int(v["height"]),
+        "largura": largura,
+        "altura": altura,
         "cortes": cortes,
         "cena_media": round(sum(cenas) / len(cenas), 2),
         "cena_maxima": round(max(cenas), 2),

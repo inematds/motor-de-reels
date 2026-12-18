@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Passo 3: transforma os reels de referência em uma folha de estilo com NÚMEROS.
 
-Uso: python3 ferramentas/medir_estilo.py referencias/*.mp4 --saida .
+Uso: python3 ferramentas/medir_estilo.py referencias --saida .
 
 Grava estilo.json (lido pelo checar_reel.py) e .agents/rules/estilo.md (lido pelo agente).
 """
@@ -11,7 +11,7 @@ import sys
 from pathlib import Path
 from statistics import median
 
-from comum import ErroDeMedida, medir
+from comum import ErroDeMedida, listar_videos, medir
 
 
 def resumir(medidas):
@@ -74,14 +74,14 @@ def main(argv=None):
         print(f"ERRO: {regra} já existe e pode ter anotações suas. Use --forcar para refazer.")
         return 2
     try:
-        estilo = resumir([medir(v, a.limiar) for v in a.videos])
+        estilo = resumir([medir(v, a.limiar) for v in listar_videos(a.videos)])
     except ErroDeMedida as e:
         print(f"ERRO: {e}")
         return 2
     regra.parent.mkdir(parents=True, exist_ok=True)
     (saida / "estilo.json").write_text(json.dumps(estilo, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     regra.write_text(folha(estilo), encoding="utf-8")
-    print(f"referências: {len(a.videos)}")
+    print(f"referências: {len(estilo['referencias'])}")
     for chave in ("duracao", "abertura", "cena_media", "cena_maxima", "lufs", "silencio"):
         print(f"  {chave}: {estilo[chave]}")
     print(f"gravado: {saida / 'estilo.json'} e {regra}")

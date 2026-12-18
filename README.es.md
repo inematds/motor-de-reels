@@ -1,6 +1,6 @@
-# Motor de reels en Antigravity
+# Reel no Ritmo en Antigravity
 
-[![Motor de reels](guia/assets/banner-es.jpg)](https://inematds.github.io/motor-de-reels/guia/es/)
+[![Reel no Ritmo](guia/assets/banner-es.jpg)](https://inematds.github.io/motor-de-reels/guia/es/)
 
 **🇧🇷 [Português](README.md) · 🇺🇸 [English](README.en.md) · 🇪🇸 [Español](README.es.md)**
 
@@ -31,7 +31,7 @@ y dime qué falta instalar. No instales nada sin mi permiso.
 2. 🤖 Abre la carpeta en Antigravity y pega [`prompts/1-pasta.md`](prompts/1-pasta.md).
 3. 🤖 Comprueba las herramientas con [`prompts/2-ferramentas.md`](prompts/2-ferramentas.md). Cada instalación requiere tu permiso.
 4. 🧠 Pon 2 o 3 reels en `referencias/`.
-5. ⚙️ Mide el estilo ejecutando `python3 ferramentas/medir_estilo.py referencias/*.mp4 --saida .` dentro de la carpeta.
+5. ⚙️ Mide el estilo ejecutando `python3 ferramentas/medir_estilo.py referencias --saida .` dentro de la carpeta.
 6. 🧠 Lee y completa `.agents/rules/estilo.md` ([`prompts/3-estilo.md`](prompts/3-estilo.md)).
 7. 🤖 Monta el reel con [`prompts/4-reel.md`](prompts/4-reel.md) y aprueba la vista previa.
 8. ⚙️ Comprueba el reel con `python3 ferramentas/checar_reel.py exportacao/reel.mp4 --estilo estilo.json --legenda exportacao/reel.srt`.
@@ -45,7 +45,7 @@ Para montar los reels necesitas Antigravity, Node.js 22.19+, HyperFrames y Whisp
 ```bash
 git clone https://github.com/inematds/motor-de-reels
 cd motor-de-reels
-python3 -m unittest discover -s tests -t .     # 8 pruebas
+python3 -m unittest discover -s tests -t .     # 12 pruebas
 python3 exemplos/gerar.py /tmp/exemplo-reels   # videos sintéticos para hacer pruebas
 python3 ferramentas/medir_estilo.py /tmp/exemplo-reels/referencia.mp4 --saida /tmp/exemplo-reels
 python3 ferramentas/checar_reel.py /tmp/exemplo-reels/reel-bom.mp4 --estilo /tmp/exemplo-reels/estilo.json --legenda /tmp/exemplo-reels/reel-bom.srt

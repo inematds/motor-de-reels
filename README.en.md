@@ -21,6 +21,27 @@ Download https://github.com/inematds/motor-de-reels, read the README and CUIDADO
 and tell me what I still need to install. Ask for my approval before installing anything.
 ```
 
+## What’s in the kit
+
+This kit helps you put together reels with the AI at the same pace as the ones you admire and check the numbers before you publish, without touching a timeline. Here’s what you get:
+
+**The main pieces**
+
+- **[Reel folder creator](ferramentas/nova_pasta.py)**: creates the project folder with a place for your recordings, your reference reels, and your finished reel, without erasing anything you've already changed.
+- **[Style meter](ferramentas/medir_estilo.py)**: measures the length, cuts, volume, and silence of your reference reels and saves a style sheet with those numbers.
+- **[Reel checker](ferramentas/checar_reel.py)**: checks format, length, pacing, volume, and, if you send one, the caption file; at the end, it shows whether the reel passed or failed.
+- **[Agent rules](.agents/rules/reels.md)**: tells the AI to leave your recordings untouched, ask for your approval before installing anything, and use only the pacing of the reference reels.
+- **[Editing script](.agents/skills/montar-reel/SKILL.md)**: guides the AI from the audio or topic to the reviewed reel, with a preview for you to approve and up to 3 rounds of fixes.
+- **[4 ready-made prompts](prompts)**: includes the requests to paste into the AI: get to know the folder, see what still needs installing, measure the style, and edit the reel.
+
+**What comes with it**
+
+- **[Test videos](exemplos/gerar.py)**: generates three simple videos, made of colors and a tone, so you can try the meter and the checker without recording anything.
+- **[Sample results](exemplos/saidas.txt)**: shows what appears on screen when one reel passes and when another, too slow, fails.
+- **[Cautions and limits (in Portuguese)](CUIDADOS.md)**: explains what wasn't tested, what the checker can't see, the Antigravity quota, and when text leaves your computer.
+- **[Playbook (in Portuguese)](PLAYBOOK.md)**: teaches you how to build the kit from an empty folder, with the order of the steps and the requests for the AI.
+- **[Automated tests](tests/test_kit.py)**: checks, in 12 tests, whether measuring, pass or fail results, captions, and folder creation work as they should.
+
 ---
 
 ## The process from start to finish

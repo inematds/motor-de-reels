@@ -21,6 +21,27 @@ Baixe https://github.com/inematds/motor-de-reels, leia o README e o CUIDADOS.md,
 e me diga o que falta instalar. Não instale nada sem o meu ok.
 ```
 
+## O que vem no kit
+
+Este kit serve para montar reels com a IA no ritmo dos que você admira e conferir os números antes de publicar, sem mexer em linha do tempo. Para isso, você recebe:
+
+**As peças principais**
+
+- **[Criador da pasta de reels](ferramentas/nova_pasta.py)**: cria a pasta de trabalho com lugar para gravações, referências e reel pronto, sem apagar o que você já mudou.
+- **[Medidor de estilo](ferramentas/medir_estilo.py)**: mede duração, cortes, volume e silêncio dos reels de referência e grava uma folha de estilo com esses números.
+- **[Conferidor do reel](ferramentas/checar_reel.py)**: confere formato, duração, ritmo, volume e, se você enviar, a legenda; no fim, mostra se o reel foi aprovado ou reprovado.
+- **[Regras do agente](.agents/rules/reels.md)**: diz à IA para não mexer nas suas gravações, pedir seu ok antes de instalar e usar só o ritmo da referência.
+- **[Roteiro de montagem](.agents/skills/montar-reel/SKILL.md)**: guia a IA do áudio ou tema até o reel conferido, com prévia para você aprovar e até 3 voltas de correção.
+- **[4 prompts prontos](prompts)**: traz os pedidos para colar na IA: conhecer a pasta, ver o que falta instalar, medir o estilo e montar o reel.
+
+**O que vem junto**
+
+- **[Vídeos de teste](exemplos/gerar.py)**: gera três vídeos simples, de cores e um tom, para você experimentar o medidor e o conferidor sem gravar nada.
+- **[Exemplo de resultado](exemplos/saidas.txt)**: mostra o que aparece na tela quando um reel é aprovado e quando outro, lento demais, é reprovado.
+- **[Cuidados e limites](CUIDADOS.md)**: explica o que não foi testado, o que o conferidor não vê, a cota do Antigravity e quando o texto sai do computador.
+- **[Playbook](PLAYBOOK.md)**: ensina a construir o kit desde a pasta vazia, com a ordem das etapas e os pedidos para a IA.
+- **[Testes automáticos](tests/test_kit.py)**: confere, em 12 testes, se a medição, a aprovação, a legenda e a criação da pasta funcionam como deveriam.
+
 ---
 
 ## O processo, do início ao fim

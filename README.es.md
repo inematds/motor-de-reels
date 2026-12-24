@@ -21,6 +21,27 @@ Descarga https://github.com/inematds/motor-de-reels, lee el README y el CUIDADOS
 y dime qué falta instalar. No instales nada sin mi permiso.
 ```
 
+## Qué incluye el kit
+
+Este kit te ayuda a armar reels con la IA al ritmo de los que admiras y a revisar los números antes de publicar, sin tocar una línea de tiempo. Para eso, recibes lo siguiente:
+
+**Las piezas principales**
+
+- **[Creador de la carpeta de reels](ferramentas/nova_pasta.py)**: crea la carpeta de trabajo con lugar para grabaciones, referencias y reel final, sin borrar lo que ya cambiaste.
+- **[Medidor de estilo](ferramentas/medir_estilo.py)**: mide la duración, los cortes, el volumen y el silencio de los reels de referencia y guarda una hoja de estilo con esos números.
+- **[Verificador del reel](ferramentas/checar_reel.py)**: revisa el formato, la duración, el ritmo, el volumen y, si los envías, los subtítulos; al final, muestra si el reel fue aprobado o rechazado.
+- **[Reglas del agente](.agents/rules/reels.md)**: le indica a la IA que no toque tus grabaciones, que pida tu aprobación antes de instalar y que use solo el ritmo de la referencia.
+- **[Guía de edición](.agents/skills/montar-reel/SKILL.md)**: guía a la IA desde el audio o el tema hasta el reel revisado, con una vista previa para que la apruebes y hasta 3 rondas de corrección.
+- **[4 prompts listos](prompts)**: trae las instrucciones para pegar en la IA: conocer la carpeta, ver qué falta instalar, medir el estilo y armar el reel.
+
+**Qué más incluye**
+
+- **[Videos de prueba](exemplos/gerar.py)**: genera tres videos simples, de colores y un tono, para que pruebes el medidor y el verificador sin grabar nada.
+- **[Ejemplo de resultado](exemplos/saidas.txt)**: muestra lo que aparece en la pantalla cuando un reel es aprobado y cuando otro, demasiado lento, es rechazado.
+- **[Precauciones y límites (en portugués)](CUIDADOS.md)**: explica lo que quedó fuera de las pruebas, lo que el verificador no ve, el límite de uso de Antigravity y cuándo el texto sale de tu computadora.
+- **[Playbook (en portugués)](PLAYBOOK.md)**: enseña a construir el kit desde la carpeta vacía, con el orden de los pasos y las instrucciones para la IA.
+- **[Pruebas automáticas](tests/test_kit.py)**: revisa, en 12 pruebas, si la medición, la aprobación, los subtítulos y la creación de la carpeta funcionan como deberían.
+
 ---
 
 ## El proceso, de principio a fin

@@ -21,6 +21,14 @@ Baixe https://github.com/inematds/motor-de-reels, leia o README e o CUIDADOS.md,
 e me diga o que falta instalar. Não instale nada sem o meu ok.
 ```
 
+## Quanto custa
+
+O guia e o kit são gratuitos. Para montar o reel você usa o Antigravity, que tem plano grátis com cota que renova por semana (conferido em 17/12/2026). Se a cota acabar, você espera ou muda de plano: confira o preço no site oficial. Medir e conferir não gasta IA.
+
+- **🧠 IA:** O agente do Antigravity confere o que falta instalar, anota o estilo, escreve o roteiro e monta o reel. Isso gasta a cota do seu plano.
+- **⚙️ Programa, sem IA:** Criar a pasta, medir as referências e conferir o reel rodam com Python e FFmpeg. HyperFrames e Whisper também ficam instalados no seu computador.
+- **🔌 Serviço externo:** Só se você quiser voz sintética: o Edge TTS envia o texto para a Microsoft. É opcional e pede o seu ok. O kit não informa preço; confira no site oficial.
+
 ## O que vem no kit
 
 Este kit serve para montar reels com a IA no ritmo dos que você admira e conferir os números antes de publicar, sem mexer em linha do tempo. Para isso, você recebe:

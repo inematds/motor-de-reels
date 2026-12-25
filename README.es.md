@@ -21,6 +21,14 @@ Descarga https://github.com/inematds/motor-de-reels, lee el README y el CUIDADOS
 y dime qué falta instalar. No instales nada sin mi permiso.
 ```
 
+## Cuánto cuesta
+
+La guía y el kit son gratuitos. Para armar el reel usas Antigravity, que tiene un plan gratuito con una cuota que se renueva cada semana (verificado el 17/12/2026). Si se acaba la cuota, esperas o cambias de plan: consulta el precio en el sitio oficial. Medir y verificar no gasta IA.
+
+- **🧠 IA:** El agente de Antigravity revisa qué falta instalar, anota el estilo, escribe el guion y arma el reel. Esto gasta la cuota de tu plan.
+- **⚙️ Programa, sin IA:** Crear la carpeta, medir las referencias y verificar el reel se hacen con Python y FFmpeg. HyperFrames y Whisper también quedan instalados en tu computadora.
+- **🔌 Servicio externo:** Solo si quieres voz sintética: Edge TTS envía el texto a Microsoft. Es opcional y te pide tu aprobación. El kit no informa el precio; consúltalo en el sitio oficial.
+
 ## Qué incluye el kit
 
 Este kit te ayuda a armar reels con la IA al ritmo de los que admiras y a revisar los números antes de publicar, sin tocar una línea de tiempo. Para eso, recibes lo siguiente:

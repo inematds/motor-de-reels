@@ -21,6 +21,14 @@ Download https://github.com/inematds/motor-de-reels, read the README and CUIDADO
 and tell me what I still need to install. Ask for my approval before installing anything.
 ```
 
+## How much it costs
+
+The guide and the kit are free. To put the reel together, you use Antigravity, which has a free plan with a quota that renews every week (checked on December 17, 2026). If you run out of quota, you can wait or switch plans: check the price on the official website. Measuring and checking don't use any AI.
+
+- **🧠 AI:** The Antigravity agent checks what still needs to be installed, writes down the style, writes the script, and puts the reel together. This uses your plan's quota.
+- **⚙️ Software, no AI:** Creating the folder, measuring the references, and checking the reel all run on Python and FFmpeg. HyperFrames and Whisper are also installed on your computer.
+- **🔌 External service:** Only if you want a synthetic voice: Edge TTS sends the text to Microsoft. It's optional and asks for your OK. The kit doesn't list a price; check the official website.
+
 ## What’s in the kit
 
 This kit helps you put together reels with the AI at the same pace as the ones you admire and check the numbers before you publish, without touching a timeline. Here’s what you get:
